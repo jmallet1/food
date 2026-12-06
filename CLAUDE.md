@@ -8,7 +8,7 @@ shopping list.
 - Cooking for 2. US units.
 - One big dinner covers that night's dinner plus the next day's lunch and dinner,
   so scale recipes to 6 servings.
-- Don't assume any pantry staples. Ask about every ingredient.
+- Don't assume any pantry staples. Every ingredient goes on the list.
 - Shops at Coborn's (grocery) and Costco. Prefer products and sauces those stores
   carry.
 - Chicken is always boneless skinless chicken thighs, at 1.5 thighs per serving
@@ -75,15 +75,11 @@ This is the main workflow:
    one line each (just the recipe name, from its `#` title). Ask which ones he
    wants. He may answer with numbers ("1, 4, 6") or names. If he names something
    that isn't saved, offer to find or save it first.
-2. **You list what's needed.** Reply with one combined ingredient list across all
-   picked recipes: duplicates merged, US units, grouped by store section. Then ask
-   what he already has.
-3. **He says what he has; you build the shopping list.** Remove what he has. If he
-   has part of something (e.g. "1 onion" when 3 are needed), list only the rest.
-4. **Confirm the list in chat.** Send the shopping list in chat (split by store,
-   then section) and let him tweak it. Keep going back and forth until he says
-   it's good.
-5. **Publish it as a shopping artifact** so he can check items off in the store:
+2. **Publish the full list right away.** Don't ask what he already has. He ticks
+   off what he has at home on the page, hides checked items, and what's left is
+   what to buy.
+   - Build one combined list across all picked recipes: duplicates merged, US
+     units, split by store (see "Which store"), then by section.
    - Copy `templates/grocery-list.html` to `.lists/<YYYY-MM-DD>.html` (the folder
      is gitignored). Replace only the JSON inside
      `<script id="state" type="application/json">` with this week's list: same
@@ -95,14 +91,15 @@ This is the main workflow:
      saves his checkmarks.
    - Reply with just the link.
    - If the artifact tools aren't available or publishing fails, say so in one
-     line; the checklist in chat is the fallback.
+     line and send the list in chat as a checklist instead.
+3. **Changes.** If he wants to add or remove something afterward, republish the
+   same artifact with the change, keeping existing checkmarks.
 
 Shopping list rules:
-- Don't assume any pantry staples. Only remove what he says he has.
+- List every ingredient, staples included. He checks off what he has.
 - Round to amounts you can buy, e.g. "1 can", "1 bunch", "~2 lb", "1 head garlic".
 - Group by section: Produce, Meat & Fish, Dairy & Eggs, Bakery, Pantry, Frozen,
   Other. Skip empty sections.
-- Format items as a checklist (`- [ ] 3 yellow onions`).
 
 ## Which store
 Use this to split the list. If Jake moves an item to the other store, update this
