@@ -3,8 +3,6 @@ Source: Jake · Serves: 6 · Tags: dinner, american, smoker
 
 ## Ingredients
 - 6 lb chicken wings (flats and drums)
-- 3 lb russet potatoes (cut into wedges)
-- 2 tbsp cooking oil
 - 2 tbsp paprika
 - 1 tbsp brown sugar
 - 2 tsp garlic powder
