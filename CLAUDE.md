@@ -80,17 +80,22 @@ This is the main workflow:
    what he already has.
 3. **He says what he has; you build the shopping list.** Remove what he has. If he
    has part of something (e.g. "1 onion" when 3 are needed), list only the rest.
-4. **Post it as a GitHub issue** in `jmallet1/food` so he can tick items off in
-   the GitHub app:
-   - Title: `Groceries: week of <Mon date>`, e.g. `Groceries: week of Dec 7`.
-   - Body: first line lists the recipes, then the checklist split by store
-     (`## Costco`, `## Coborn's`), and within each store by section
-     (`### Produce` headings, `- [ ] item` lines). Skip empty stores/sections.
-   - Label it `groceries` (create the label if it doesn't exist).
-   - Use whatever GitHub access the session has (`gh issue create`, or GitHub
-     tools if available).
-   - Reply with just the issue link and a one-line summary. If creating the
-     issue fails, say so briefly and paste the checklist in chat instead.
+4. **Confirm the list in chat.** Send the shopping list in chat (split by store,
+   then section) and let him tweak it. Keep going back and forth until he says
+   it's good.
+5. **Publish it as a shopping artifact** so he can check items off in the store:
+   - Copy `templates/grocery-list.html` to `.lists/<YYYY-MM-DD>.html` (the folder
+     is gitignored). Replace only the JSON inside
+     `<script id="state" type="application/json">` with this week's list: same
+     shape as the sample (`title`, `recipes`, `hideDone: false`, `stores` →
+     `sections` → `items` with `text` and `done: false`). Title:
+     `Groceries: week of <Mon date>`, e.g. `Groceries: week of Dec 7`.
+   - Publish it as a new artifact (title = the list title, icon `list`), then
+     declare the `artifact` capability (`{"artifact": {}}`) on it. That is what
+     saves his checkmarks.
+   - Reply with just the link.
+   - If the artifact tools aren't available or publishing fails, say so in one
+     line; the checklist in chat is the fallback.
 
 Shopping list rules:
 - Don't assume any pantry staples. Only remove what he says he has.
@@ -113,4 +118,4 @@ section so it sticks.
 ## Saving changes
 After changing this file or anything in `recipes/`, commit with a short,
 clear message and push, so the next session sees the change. Shopping lists live
-in GitHub issues, not in the repo.
+in artifacts, not in the repo.

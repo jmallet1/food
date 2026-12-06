@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groceries</title>
+<style id="style">
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #1f1d1a; --muted: #8a857d;
+    --line: #ece8e1; --accent: #2f7d4f; --accent-soft: #e4f1e9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161514; --card: #201f1d; --text: #f1eee9; --muted: #8f8a82;
+      --line: #2e2c29; --accent: #5cbf85; --accent-soft: #1f3328;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .recipes { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+  .bar { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .progress { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .progress > div { height: 100%; background: var(--accent); transition: width .2s; }
+  .count { font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .toggle {
+    font: inherit; font-size: 14px; color: var(--accent); background: none;
+    border: 0; padding: 6px 0; cursor: pointer;
+  }
+  .store { margin-top: 22px; }
+  .store h2 {
+    font-size: 20px; margin: 0 0 8px; display: flex; justify-content: space-between;
+    align-items: baseline;
+  }
+  .store h2 small { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+  .section h3 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+    margin: 0; padding: 10px 14px 4px;
+  }
+  .item {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px;
+    padding: 10px 14px; border: 0; border-top: 1px solid var(--line); background: none;
+    color: inherit; font: inherit; text-align: left; cursor: pointer;
+  }
+  .section h3 + .item { border-top: 0; }
+  .box {
+    flex: none; width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--muted);
+    display: grid; place-items: center;
+  }
+  .item.done .box { background: var(--accent); border-color: var(--accent); }
+  .item.done .box::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
+  .item.done .label { color: var(--muted); text-decoration: line-through; }
+  .note { margin-top: 24px; font-size: 13px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<main id="root"></main>
+<script id="state" type="application/json">
+{
+  "title": "Groceries: week of Dec 7",
+  "recipes": ["Quesarito Bowls", "Steak and Potatoes", "Smoked Wings"],
+  "hideDone": false,
+  "stores": [
+    {
+      "name": "Costco",
+      "sections": [
+        {"name": "Meat & Fish", "items": [
+          {"text": "3 lb lean ground beef (90/10)", "done": false},
+          {"text": "3 lb New York strip steaks", "done": false},
+          {"text": "6 lb chicken wings", "done": false}
+        ]},
+        {"name": "Produce", "items": [
+          {"text": "3 lb baby gold potatoes", "done": false},
+          {"text": "2 lb asparagus", "done": false}
+        ]},
+        {"name": "Dairy & Eggs", "items": [
+          {"text": "Butter", "done": false}
+        ]},
+        {"name": "Pantry", "items": [
+          {"text": "Long-grain white rice", "done": false},
+          {"text": "Cooking oil", "done": false}
+        ]}
+      ]
+    },
+    {
+      "name": "Coborn's",
+      "sections": [
+        {"name": "Pantry", "items": [
+          {"text": "2 bottles Taco Bell Creamy Chipotle Sauce", "done": false},
+          {"text": "Ranch dressing (16 oz)", "done": false},
+          {"text": "Brown sugar", "done": false}
+        ]},
+        {"name": "Spices", "items": [
+          {"text": "Chili powder", "done": false},
+          {"text": "Paprika", "done": false},
+          {"text": "Dried rosemary", "done": false}
+        ]}
+      ]
+    }
+  ]
+}
+</script>
+<script id="app">
+(function () {
+  var state = JSON.parse(document.getElementById("state").textContent);
+  var css = document.getElementById("style").textContent;
+  var appSrc = document.getElementById("app").textContent;
+  var artifact = null;
+  var saveTimer = null;
+
+  if (window.claude && window.claude.use) {
+    window.claude.use("artifact").then(function (a) { artifact = a; render(); }, function () {});
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function allItems() {
+    var out = [];
+    state.stores.forEach(function (s) { s.sections.forEach(function (sec) { out.push.apply(out, sec.items); }); });
+    return out;
+  }
+
+  function render() {
+    var root = document.getElementById("root");
+    root.textContent = "";
+    document.title = state.title;
+    root.appendChild(el("h1", null, state.title));
+    if (state.recipes && state.recipes.length) root.appendChild(el("p", "recipes", state.recipes.join(" · ")));
+
+    var items = allItems();
+    var done = items.filter(function (i) { return i.done; }).length;
+    var bar = el("div", "bar");
+    var prog = el("div", "progress");
+    var fill = el("div");
+    fill.style.width = (items.length ? (100 * done / items.length) : 0) + "%";
+    prog.appendChild(fill);
+    bar.appendChild(prog);
+    bar.appendChild(el("span", "count", done + " of " + items.length));
+    var hide = el("button", "toggle", state.hideDone ? "Show checked" : "Hide checked");
+    hide.onclick = function () { state.hideDone = !state.hideDone; render(); save(); };
+    bar.appendChild(hide);
+    root.appendChild(bar);
+
+    state.stores.forEach(function (store) {
+      var storeItems = [];
+      store.sections.forEach(function (sec) { storeItems.push.apply(storeItems, sec.items); });
+      if (!storeItems.length) return;
+      var left = storeItems.filter(function (i) { return !i.done; }).length;
+      var s = el("section", "store");
+      var h = el("h2", null, store.name);
+      h.appendChild(el("small", null, left ? left + " left" : "done"));
+      s.appendChild(h);
+      store.sections.forEach(function (sec) {
+        var visible = sec.items.filter(function (i) { return !(state.hideDone && i.done); });
+        if (!visible.length) return;
+        var box = el("div", "section");
+        box.appendChild(el("h3", null, sec.name));
+        visible.forEach(function (item) {
+          var row = el("button", "item" + (item.done ? " done" : ""));
+          row.type = "button";
+          row.appendChild(el("span", "box"));
+          row.appendChild(el("span", "label", item.text));
+          row.onclick = function () { item.done = !item.done; render(); save(); };
+          box.appendChild(row);
+        });
+        s.appendChild(box);
+      });
+      root.appendChild(s);
+    });
+
+    root.appendChild(el("p", "note", artifact ? "Checked items are saved." : "Checks won't be saved in this view."));
+  }
+
+  function buildDocument() {
+    var json = JSON.stringify(state, null, 2).replace(/</g, "\\u003c");
+    return "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n" +
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" +
+      "<title>" + state.title.replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]; }) + "</title>\n" +
+      "<style id=\"style\">" + css + "</style>\n</head>\n<body>\n<main id=\"root\"></main>\n" +
+      "<script id=\"state\" type=\"application/json\">\n" + json + "\n<\/script>\n" +
+      "<script id=\"app\">" + appSrc + "<\/script>\n</body>\n</html>\n";
+  }
+
+  // Batch quick taps into one publish; every open view reloads to the saved version.
+  function save() {
+    if (!artifact) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      artifact.publish(buildDocument()).catch(function () {});
+    }, 1200);
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
