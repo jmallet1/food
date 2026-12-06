@@ -78,8 +78,18 @@ This is the main workflow:
 2. **You list what's needed.** Reply with one combined ingredient list across all
    picked recipes: duplicates merged, US units, grouped by store section. Then ask
    what he already has.
-3. **He says what he has; you send the shopping list.** Remove what he has. If he
+3. **He says what he has; you build the shopping list.** Remove what he has. If he
    has part of something (e.g. "1 onion" when 3 are needed), list only the rest.
+4. **Post it as a GitHub issue** in `jmallet1/food` so he can tick items off in
+   the GitHub app:
+   - Title: `Groceries: week of <Mon date>`, e.g. `Groceries: week of Dec 7`.
+   - Body: first line lists the recipes, then the checklist grouped by section
+     (`### Produce` headings, `- [ ] item` lines).
+   - Label it `groceries` (create the label if it doesn't exist).
+   - Use whatever GitHub access the session has (`gh issue create`, or GitHub
+     tools if available).
+   - Reply with just the issue link and a one-line summary. If creating the
+     issue fails, say so briefly and paste the checklist in chat instead.
 
 Shopping list rules:
 - Don't assume any pantry staples. Only remove what he says he has.
@@ -90,5 +100,5 @@ Shopping list rules:
 
 ## Saving changes
 After changing this file or anything in `recipes/`, commit with a short,
-clear message and push, so the next session sees the change. Shopping lists are
-only replies and aren't saved.
+clear message and push, so the next session sees the change. Shopping lists live
+in GitHub issues, not in the repo.
