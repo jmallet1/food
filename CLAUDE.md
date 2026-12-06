@@ -70,9 +70,11 @@ shopping list.
 
 ## Weekly planning
 This is the main workflow:
-1. **Jake picks the recipes.** Match what he names to files in `recipes/`. If he
-   names one that isn't saved, offer to find or save it first. List the saved
-   recipes only if he asks.
+1. **Show his options; he picks.** When he wants to plan (e.g. "let's plan the
+   week"), read `recipes/` and reply with every saved recipe as a numbered list,
+   one line each (just the recipe name, from its `#` title). Ask which ones he
+   wants. He may answer with numbers ("1, 4, 6") or names. If he names something
+   that isn't saved, offer to find or save it first.
 2. **You list what's needed.** Reply with one combined ingredient list across all
    picked recipes: duplicates merged, US units, grouped by store section. Then ask
    what he already has.
