@@ -83,8 +83,9 @@ This is the main workflow:
 4. **Post it as a GitHub issue** in `jmallet1/food` so he can tick items off in
    the GitHub app:
    - Title: `Groceries: week of <Mon date>`, e.g. `Groceries: week of Dec 7`.
-   - Body: first line lists the recipes, then the checklist grouped by section
-     (`### Produce` headings, `- [ ] item` lines).
+   - Body: first line lists the recipes, then the checklist split by store
+     (`## Costco`, `## Coborn's`), and within each store by section
+     (`### Produce` headings, `- [ ] item` lines). Skip empty stores/sections.
    - Label it `groceries` (create the label if it doesn't exist).
    - Use whatever GitHub access the session has (`gh issue create`, or GitHub
      tools if available).
@@ -97,6 +98,16 @@ Shopping list rules:
 - Group by section: Produce, Meat & Fish, Dairy & Eggs, Bakery, Pantry, Frozen,
   Other. Skip empty sections.
 - Format items as a checklist (`- [ ] 3 yellow onions`).
+
+## Which store
+Use this to split the list. If Jake moves an item to the other store, update this
+section so it sticks.
+- **Costco** (bulk, the big-ticket stuff): chicken thighs, ground beef, steak, rice,
+  potatoes, eggs, butter, parmesan, cooking oil, frozen veggie mix.
+- **Coborn's** (everything else): spices and seasonings, sauces and condiments
+  (incl. Taco Bell Creamy Chipotle Sauce), fresh produce like lemons, limes and
+  asparagus, pitas, tzatziki, pickles, chicken broth.
+- Anything not listed: Coborn's.
 
 ## Saving changes
 After changing this file or anything in `recipes/`, commit with a short,
