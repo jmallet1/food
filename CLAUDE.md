@@ -102,11 +102,12 @@ Shopping list rules:
 ## Which store
 Use this to split the list. If Jake moves an item to the other store, update this
 section so it sticks.
-- **Costco** (bulk, the big-ticket stuff): chicken thighs, ground beef, steak, rice,
-  potatoes, eggs, butter, parmesan, cooking oil, frozen veggie mix.
+- **Costco** (bulk, the big-ticket stuff): chicken thighs, ground beef, steak,
+  pork shoulder, chicken wings, brisket, rice, shredded cheddar,
+  potatoes, eggs, butter, parmesan, cooking oil, frozen veggie mix, asparagus,
+  pickles, chicken broth.
 - **Coborn's** (everything else): spices and seasonings, sauces and condiments
-  (incl. Taco Bell Creamy Chipotle Sauce), fresh produce like lemons, limes and
-  asparagus, pitas, tzatziki, pickles, chicken broth.
+  (incl. Taco Bell Creamy Chipotle Sauce), lemons, limes, pitas, tzatziki.
 - Anything not listed: Coborn's.
 
 ## Saving changes
