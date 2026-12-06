@@ -10,7 +10,7 @@ Source: Jake · Serves: 6 · Tags: dinner, american, smoker
 - 2 tsp kosher salt
 - 1 tsp black pepper
 
-Sauce (on the side):
-- 1 bottle (18 oz) BBQ sauce
+Sauce:
+- 1 bottle (16 oz) ranch dressing
 
 ## Notes
